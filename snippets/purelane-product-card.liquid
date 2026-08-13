@@ -1,0 +1,89 @@
+{%- comment -%}
+  Purelane product card. Renders a single product from real store data.
+
+  Accepts:
+    product          - required, a product object
+    badge            - optional string override, e.g. "New". Falls back to
+                        "Sold out" when unavailable, else the product's
+                        automatic "best_seller" / "new" tag if present.
+    image_loading     - "eager" | "lazy" (default "lazy")
+    image_sizes        - sizes attr for the responsive image (default set below)
+{%- endcomment -%}
+
+{%- liquid
+  assign card_image = product.featured_image
+  assign compare = product.compare_at_price
+  assign price = product.price
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+  endif
+  assign sold_out = true
+  if product.available
+    assign sold_out = false
+  endif
+
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+
+  assign resolved_badge = badge
+  if sold_out
+    assign resolved_badge = 'Sold out'
+  elsif resolved_badge == blank and product.tags contains 'best-seller'
+    assign resolved_badge = 'Best seller'
+  elsif resolved_badge == blank and product.tags contains 'new'
+    assign resolved_badge = 'New'
+  endif
+
+  assign loading = image_loading | default: 'lazy'
+  assign sizes = image_sizes | default: '(min-width: 860px) 25vw, 50vw'
+-%}
+
+<article class="pl-glass pl-card pl-rv{% if card_delay %} pl-rv-d{{ card_delay }}{% endif %}">
+  <a href="{{ product.url }}" class="pl-shot" aria-hidden="{% if card_image %}false{% else %}true{% endif %}">
+    {%- if resolved_badge != blank -%}
+      <span class="pl-pill{% if sold_out %} pl-pill-sold{% endif %}">{{ resolved_badge }}</span>
+    {%- endif -%}
+    {%- if card_image -%}
+      {{ card_image
+        | image_url: width: 400
+        | image_tag:
+          loading: loading,
+          sizes: sizes,
+          widths: '200,300,400,600',
+          alt: card_image.alt | default: product.title
+      }}
+    {%- else -%}
+      <span class="pl-noimg">Image coming soon</span>
+    {%- endif -%}
+  </a>
+
+  <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+
+  {%- if rating != blank -%}
+    <div class="pl-rate">
+      <b>★ {{ rating }}</b> · {{ rating_count | default: product.metafields.reviews.rating.value.scale_max }} reviews
+    </div>
+  {%- endif -%}
+
+  <div class="pl-pr">
+    <strong>{{ price | money }}</strong>
+    {%- if on_sale -%}
+      <s>{{ compare | money }}</s>
+      <em>{{ compare | minus: price | times: 100.0 | divided_by: compare | round }}% off</em>
+    {%- endif -%}
+  </div>
+
+  {%- if sold_out -%}
+    <button type="button" class="pl-btn pl-btn-ghost pl-btn-sm" disabled>Sold out</button>
+  {%- else -%}
+    <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" data-pl-add-to-cart>
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="pl-btn pl-btn-ghost pl-btn-sm">
+        Add to cart
+        <span class="pl-visually-hidden">: {{ product.title }}</span>
+      </button>
+    </form>
+  {%- endif -%}
+</article>
