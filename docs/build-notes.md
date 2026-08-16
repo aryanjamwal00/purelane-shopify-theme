@@ -32,9 +32,9 @@
   review quote) is now a setting or a block field.
 - **Hero pricing tiers, combo prices and bundle "you save" amounts are
   hand-typed strings** (`₹499 <s>₹897</s>`) that have no relationship to
-  what's actually in the cart. In the combos section this is now
-  computed from the referenced product's real price / compare-at price,
-  so it can't silently drift from what checkout charges.
+  what's actually in the cart. In the hero, combos and bundles sections,
+  price, compare-at price and saving are now computed from a referenced
+  Shopify product, so they can't silently drift from what checkout charges.
 - **No accessible names on decorative icon-only elements**, inconsistent
   heading levels (`h3`/`h4`/`h5` used for visual size, not document
   structure), and the reviews marquee had no pause affordance. Fixed:
@@ -58,8 +58,9 @@ Five sections, one shared stylesheet (`purelane-base.css`, loaded once,
 cached across sections) and one shared script (`purelane.js`):
 
 1. **Hero** (`sections/purelane-hero.liquid`) — heading/subheading/CTAs
-   as settings; up to three "stage" blocks (1/2/3-product pricing
-   flags) each backed by real product references; trust badges as
+   as settings; up to three "stage" blocks (1/2/3-product scenes) each
+   backed by real product references, with Product 1 driving the real
+   price display; trust badges as
    repeatable blocks.
 2. **Shop grid** (`sections/purelane-shop.liquid`) — a real collection
    (defaults to All), product count as a range setting, cards via the
@@ -70,8 +71,8 @@ cached across sections) and one shared script (`purelane.js`):
    up to three component products for the stack thumbnails. See
    `docs/metafields.md` for why this avoids a metaobject.
 4. **Bundles** (`sections/purelane-bundles.liquid`) — pricing-tier
-   cards as blocks (tag, qty, price, feature list, optional preview
-   images from real products). Genuine mix-and-match pricing at
+   cards as blocks (tag, qty, purchasable bundle product, feature list,
+   optional preview images from real products). Genuine mix-and-match pricing at
    checkout needs a bundles/discount app or Shopify Function; this
    section is the merchandising entry point into that flow, same as
    the original's `href="#shop"` links.

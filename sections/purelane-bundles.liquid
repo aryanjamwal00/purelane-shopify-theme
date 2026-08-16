@@ -20,6 +20,7 @@
     {%- if tier_blocks.size > 0 -%}
       <div class="pl-tiers">
         {%- for block in tier_blocks -%}
+          {%- assign bundle_product = block.settings.bundle_product -%}
           {%- assign pix_count = 0 -%}
           {%- if block.settings.image_1 %}{% assign pix_count = pix_count | plus: 1 %}{% endif -%}
           {%- if block.settings.image_2 %}{% assign pix_count = pix_count | plus: 1 %}{% endif -%}
@@ -40,10 +41,14 @@
             {%- endif -%}
 
             <div class="pl-qty">{{ block.settings.quantity }}<small>Products</small></div>
-            <div class="pl-price">
-              {{ block.settings.price }}
-              {%- if block.settings.compare_at != blank -%}<s>{{ block.settings.compare_at }}</s>{%- endif -%}
-            </div>
+            {%- if bundle_product != blank -%}
+              <div class="pl-price">
+                {{ bundle_product.price | money }}
+                {%- if bundle_product.compare_at_price > bundle_product.price -%}<s>{{ bundle_product.compare_at_price | money }}</s>{%- endif -%}
+              </div>
+            {%- else -%}
+              <p class="pl-lede" style="font-size:12px;max-width:none">Choose the purchasable bundle product for this tier.</p>
+            {%- endif -%}
             {%- if block.settings.per_product_note != blank -%}
               <p class="pl-lede" style="font-size:12px;max-width:none">{{ block.settings.per_product_note }}</p>
             {%- endif -%}
@@ -59,7 +64,7 @@
               </ul>
             {%- endif -%}
 
-            <a href="{{ block.settings.cta_link | default: '#shop' }}" class="pl-btn {% if block.settings.featured %}pl-btn-primary{% else %}pl-btn-ghost{% endif %}">
+            <a href="{{ block.settings.cta_link | default: bundle_product.url | default: '#shop' }}" class="pl-btn {% if block.settings.featured %}pl-btn-primary{% else %}pl-btn-ghost{% endif %}">
               {{ block.settings.cta_label | default: 'Build this box' }}
               {%- if block.settings.featured %}{% render 'purelane-icon', name: 'arrow' %}{% endif -%}
             </a>
@@ -90,8 +95,7 @@
         { "type": "text", "id": "tag", "label": "Tag", "default": "Starter" },
         { "type": "checkbox", "id": "featured", "label": "Feature this tier", "default": false },
         { "type": "range", "id": "quantity", "label": "Number of products", "min": 1, "max": 8, "default": 2 },
-        { "type": "text", "id": "price", "label": "Price", "default": "₹349" },
-        { "type": "text", "id": "compare_at", "label": "Compare-at price", "default": "₹598" },
+        { "type": "product", "id": "bundle_product", "label": "Purchasable bundle product", "info": "Its price and compare-at price are shown here and should match the bundle-builder destination." },
         { "type": "text", "id": "per_product_note", "label": "Per-product note", "default": "Flat ₹174 per product" },
         { "type": "textarea", "id": "features", "label": "Feature list", "info": "One per line.", "default": "Pick any two products\nFree shipping across India" },
         { "type": "text", "id": "cta_label", "label": "Button label", "default": "Build this box" },
@@ -109,9 +113,9 @@
     {
       "name": "Purelane: Bundles",
       "blocks": [
-        { "type": "tier", "settings": { "tag": "Starter", "quantity": 2, "price": "₹349", "compare_at": "₹598" } },
-        { "type": "tier", "settings": { "tag": "Most popular", "featured": true, "quantity": 3, "price": "₹499", "compare_at": "₹897" } },
-        { "type": "tier", "settings": { "tag": "Whole home", "quantity": 5, "price": "₹799", "compare_at": "₹1495" } }
+        { "type": "tier", "settings": { "tag": "Starter", "quantity": 2 } },
+        { "type": "tier", "settings": { "tag": "Most popular", "featured": true, "quantity": 3 } },
+        { "type": "tier", "settings": { "tag": "Whole home", "quantity": 5 } }
       ]
     }
   ]

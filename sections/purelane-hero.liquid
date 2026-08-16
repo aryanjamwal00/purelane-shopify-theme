@@ -85,14 +85,16 @@
                     {{ block.settings.product_3.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: block.settings.product_3.title, sizes: '(min-width: 900px) 30vw, 60vw' }}
                   {%- endif -%}
 
-                  {%- if block.settings.price != blank -%}
+                  {%- assign stage_product = block.settings.product_1 -%}
+                  {%- if stage_product != blank -%}
+                    {%- assign stage_savings = stage_product.compare_at_price | minus: stage_product.price -%}
                     <div class="pl-glass-2 pl-ptag">
                       <span class="pl-lbl">{{ block.settings.label }}</span>
                       <span class="pl-val">
-                        <strong>{{ block.settings.price }}</strong>
-                        {%- if block.settings.compare_at != blank -%}<s>{{ block.settings.compare_at }}</s>{%- endif -%}
+                        <strong>{{ stage_product.price | money }}</strong>
+                        {%- if stage_product.compare_at_price > stage_product.price -%}<s>{{ stage_product.compare_at_price | money }}</s>{%- endif -%}
                       </span>
-                      {%- if block.settings.save_text != blank -%}<span class="pl-cut">{{ block.settings.save_text }}</span>{%- endif -%}
+                      {%- if stage_savings > 0 -%}<span class="pl-cut">Save {{ stage_savings | money }}</span>{%- endif -%}
                     </div>
                   {%- endif -%}
                 </div>
@@ -146,9 +148,7 @@
         { "type": "product", "id": "product_1", "label": "Product 1" },
         { "type": "product", "id": "product_2", "label": "Product 2 (optional)" },
         { "type": "product", "id": "product_3", "label": "Product 3 (optional)" },
-        { "type": "text", "id": "price", "label": "Bundle price", "default": "₹200" },
-        { "type": "text", "id": "compare_at", "label": "Compare-at price", "default": "₹299" },
-        { "type": "text", "id": "save_text", "label": "Savings badge text", "default": "33% off" }
+        { "type": "paragraph", "content": "The price, compare-at price and saving are read from Product 1, so the hero always matches checkout." }
       ]
     },
     {
