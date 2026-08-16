@@ -1,6 +1,6 @@
-# Purelane — 5 production sections
+# Purelane — Shopify homepage assignment
 
-Built against a stock Dawn install (drop these folders in and merge).
+Built as a complete stock-Dawn theme repository, ready to push to a development store.
 Read `docs/build-notes.md` first — it's the "what I'd flag / what I
 changed and why" deliverable the assignment asks for. `docs/ai-workflow-notes.md`
 covers the AI workflow deliverable.
@@ -21,21 +21,19 @@ covers the AI workflow deliverable.
 
 1. Create a Partner account + development store (free) if you don't
    have one yet, running a clean Dawn install.
-2. Copy `sections/`, `snippets/`, `assets/*`, and merge `locales/en.default.json`
-   into the theme (Shopify CLI: `shopify theme dev` / `shopify theme push`,
-   or drag the files in via the theme file editor).
+2. Authenticate with Shopify CLI, then push this repository to the store:
+   `shopify theme push --store your-store.myshopify.com`.
 3. Seed products per `docs/product-seed-plan.md` (8+ products, one sold
    out, one with no image, one long title, plus 4 "combo" products for
    the Best combos section).
-4. Add each section to the homepage template via the theme editor and
-   configure blocks (hero stages, combos, tiers, reviews) by picking
-   the seeded products.
+4. Open **Online Store → Themes → Customize → Home page** and configure
+   the hero stages, combo blocks and bundle tiers using the seeded products.
+   The five Purelane sections are already included in `templates/index.json`.
+5. Follow `docs/submission-checklist.md` before sharing the store URL.
 
 ## Still yours to do
 
-Everything above is the code. The Partner account, the dev store
-itself, seeding real products/images, `git init` + commit history, and
-sending the submission email to nj@troopod.io are store/account/admin
-steps I can't do from here — happy to help with any of the content
-inside them (e.g. drafting the submission email, or the product CSV)
-if useful.
+The theme repository and its intentional commit history are already
+published. The remaining work is store/account setup: a development
+store, its product data and imagery, password, and the final submission
+email.
